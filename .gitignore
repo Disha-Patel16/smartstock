@@ -159,3 +159,8 @@ vite.config.ts.timestamp-*
 node_modules/
 *.pem
 *.key
+
+venv/
+__pycache__/
+instance/
+*.db
