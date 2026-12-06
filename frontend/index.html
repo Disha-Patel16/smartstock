@@ -1,241 +1,1905 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartStock</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartStock | Warehouse Operations</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #14243b;
+    --blue: #2864dc;
+    --bg: #f4f6fa;
+    --muted: #78869a;
+    --border: #e7ebf1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: #26354a;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 245px;
+    background: var(--navy);
+    color: white;
+    padding: 26px 17px;
+    z-index: 100;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -.7px;
+    padding: 0 12px 35px;
+}
+
+.brand span { color: #6ea0ff; }
+
+.nav-label {
+    color: #8494ad;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
+
+.side-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px;
+    margin-bottom: 5px;
+    color: #c0cadd;
+    text-decoration: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.side-link:hover,
+.side-link.active {
+    color: white;
+    background: #263d5e;
+}
+
+.side-link.active { border-left: 3px solid #6ea0ff; }
+
+.main {
+    margin-left: 245px;
+    padding: 30px 35px;
+    max-width: 1700px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+h1 {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -.7px;
+    margin: 0;
+}
+
+.user-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.avatar {
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    background: #e4edff;
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.stat-card, .panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.stat-card {
+    padding: 20px;
+    height: 100%;
+}
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stat-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.stat-number {
+    font-size: 29px;
+    font-weight: 750;
+    margin-top: 12px;
+    color: #18283d;
+}
+
+.stat-caption {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.panel { padding: 22px; }
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 19px;
+}
+
+.panel-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.panel-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.btn-primary {
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.btn-primary:hover {
+    background: #1c50bb;
+    border-color: #1c50bb;
+}
+
+.form-label {
+    font-size: 12px;
+    font-weight: 650;
+    color: #536176;
+}
+
+.form-control, .form-select {
+    border-color: #dfe5ed;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #83a9f8;
+    box-shadow: 0 0 0 3px #eaf0ff;
+}
+
+.table { font-size: 12px; }
+
+.table thead th {
+    color: #77859a;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    font-weight: 700;
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 15px 10px;
+    vertical-align: middle;
+    border-color: #f0f2f6;
+}
+
+.item-name { font-weight: 700; color: #25354b; }
+.case-id { color: var(--muted); font-size: 11px; }
+
+.status-pill, .priority-pill {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-open { background: #fff4df; color: #a56a08; }
+.status-in_progress { background: #e8f0ff; color: #2864c9; }
+.status-closed { background: #e4f6ec; color: #23834c; }
+
+.priority-8 { background: #ffe8e7; color: #c43d37; }
+.priority-5 { background: #fff0df; color: #ad6816; }
+.priority-3 { background: #e8f0ff; color: #2864c9; }
+
+.view-btn {
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 7px;
+    padding: 6px 10px;
+    color: #4d6078;
+}
+
+.view-btn:hover { background: #edf3ff; color: var(--blue); }
+
+.empty-state {
+    padding: 35px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.modal-content {
+    border: 0;
+    border-radius: 14px;
+}
+
+.modal-header { border-bottom: 1px solid var(--border); }
+.modal-footer { border-top: 1px solid var(--border); }
+
+.note-card {
+    padding: 13px;
+    background: #f7f9fc;
+    border-radius: 9px;
+    margin-bottom: 9px;
+}
+
+.note-meta { color: var(--muted); font-size: 11px; }
+.note-text { font-size: 13px; margin-top: 7px; }
+
+.inventory-section { display: none; }
+.inventory-section.show { display: block; }
+
+.inventory-row { cursor: pointer; }
+.inventory-row:hover { background: #f1f5ff; }
+
+.readonly-field {
+    background: #f5f7fa !important;
+}
+
+.inventory-search-results {
+    display: none;
+    position: absolute;
+    top: calc(100% - 25px);
+    left: 12px;
+    right: 12px;
+    z-index: 1100;
+    max-height: 280px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    box-shadow: 0 10px 25px rgba(20, 36, 59, .14);
+}
+
+.inventory-search-results.show {
+    display: block;
+}
+
+.inventory-search-option {
+    display: block;
+    width: 100%;
+    padding: 11px 13px;
+    border: 0;
+    border-bottom: 1px solid #f0f2f6;
+    background: #fff;
+    text-align: left;
+    color: #26354a;
+}
+
+.inventory-search-option:last-child {
+    border-bottom: 0;
+}
+
+.inventory-search-option:hover {
+    background: #f1f5ff;
+}
+
+.inventory-search-option strong {
+    display: block;
+    font-size: 13px;
+}
+
+.inventory-search-option small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        padding: 12px;
+    }
+
+    .brand { padding: 5px 10px 12px; }
+    .nav-label { display: none; }
+
+    .side-link {
+        display: inline-flex;
+        margin: 0 3px;
+        padding: 8px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 22px 15px;
+    }
+}
+
+@media (max-width: 500px) {
+    .topbar { align-items: flex-start; }
+    .user-chip { display: none; }
+    h1 { font-size: 22px; }
+}
+</style>
 </head>
+
 <body>
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container">
-            <span class="navbar-brand mb-0 h1">SmartStock</span>
-        </div>
-    </nav>
 
-    <div class="container mt-4">
-        <h1>Warehouse Discrepancy Dashboard</h1>
+<aside class="sidebar">
+    <div class="brand"><i class="bi bi-box-seam"></i> Smart<span>Stock</span></div>
 
-        <div class="row g-3 mt-2">
-            <div class="col-md-3">
-                <div class="card text-bg-primary">
-                    <div class="card-body">
-                        <div>Total cases</div>
-                        <h2 id="stat-total">0</h2>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="card text-bg-warning">
-                    <div class="card-body">
-                        <div>Open cases</div>
-                        <h2 id="stat-open">0</h2>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="card text-bg-danger">
-                    <div class="card-body">
-                        <div>High priority</div>
-                        <h2 id="stat-high">0</h2>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="card text-bg-success">
-                    <div class="card-body">
-                        <div>Resolved</div>
-                        <h2 id="stat-resolved">0</h2>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="nav-label">WORKSPACE</div>
 
-        <div class="card mt-4">
-            <div class="card-header">Report a discrepancy</div>
-            <div class="card-body">
-                <div class="row g-3">
-                    <div class="col-md-4">
-                        <label class="form-label">Item ID</label>
-                        <input type="text" class="form-control" id="item_id">
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label">Expected lot</label>
-                        <input type="text" class="form-control" id="expected_lot">
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label">Observed lot</label>
-                        <input type="text" class="form-control" id="observed_lot">
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label">Expected shelf</label>
-                        <input type="text" class="form-control" id="expected_shelf">
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label">Observed shelf</label>
-                        <input type="text" class="form-control" id="observed_shelf">
-                    </div>
-                    <div class="col-md-12">
-                        <label class="form-label">Description</label>
-                        <textarea class="form-control" id="description" rows="2"></textarea>
-                    </div>
-                </div>
-                <button class="btn btn-primary mt-3" onclick="submitCase()">Submit case</button>
-                <div id="result" class="mt-3"></div>
-            </div>
-        </div>
+    <a class="side-link active" onclick="showDashboard()">
+        <i class="bi bi-grid"></i> Dashboard
+    </a>
 
-        <h3 class="mt-5">All cases</h3>
+    <a class="side-link" onclick="showCases()">
+        <i class="bi bi-clipboard-data"></i> Discrepancy cases
+    </a>
 
-        <div class="row g-2 mb-3">
-            <div class="col-md-6">
-                <input type="text" class="form-control" id="search" placeholder="Search item, lot, shelf or description..." oninput="renderCases()">
-            </div>
-            <div class="col-md-3">
-                <select class="form-select" id="filter-status" onchange="renderCases()">
-                    <option value="">All statuses</option>
-                    <option>Open</option>
-                    <option>In Progress</option>
-                    <option>Resolved</option>
-                </select>
-            </div>
-            <div class="col-md-3">
-                <select class="form-select" id="filter-priority" onchange="renderCases()">
-                    <option value="">All priorities</option>
-                    <option>High</option>
-                    <option>Medium</option>
-                </select>
-            </div>
-        </div>
+    <a class="side-link" onclick="showInventory()">
+        <i class="bi bi-boxes"></i> Inventory
+    </a>
 
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Item</th>
-                    <th>Lot (expected / observed)</th>
-                    <th>Shelf (expected / observed)</th>
-                    <th>Priority</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody id="cases-body"></tbody>
-        </table>
-        <p id="no-results" class="text-muted d-none">No cases match your search.</p>
+    <div class="nav-label mt-5">SYSTEM</div>
+
+    <a class="side-link" onclick="refreshData()">
+        <i class="bi bi-arrow-clockwise"></i> Refresh data
+    </a>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+    <div>
+        <div class="eyebrow">WAREHOUSE OPERATIONS / SMARTSTOCK</div>
+        <h1 id="page-title">Dashboard overview</h1>
+        <div class="panel-subtitle">Monitor and manage warehouse discrepancies.</div>
     </div>
 
-    <script>
-        const BASE = "http://127.0.0.1:5000/api";
-        const API = BASE + "/cases";
-        let allCases = [];
+    <div class="user-chip">
+        <div class="avatar">SS</div>
+        SmartStock Team
+    </div>
+</header>
 
-        function escapeHtml(text) {
-            const div = document.createElement("div");
-            div.textContent = text;
-            return div.innerHTML;
-        }
+<!-- DASHBOARD -->
 
-        function loadStats() {
-            fetch(BASE + "/stats")
-                .then(response => response.json())
-                .then(s => {
-                    document.getElementById("stat-total").textContent = s.total;
-                    document.getElementById("stat-open").textContent = s.open;
-                    document.getElementById("stat-high").textContent = s.high_priority;
-                    document.getElementById("stat-resolved").textContent = s.resolved;
-                });
-        }
+<section id="dashboard-view">
 
-        function updateStatus(id, status) {
-            fetch(API + "/" + id + "/status", {
-                method: "PUT",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ status: status })
-            })
-                .then(response => response.json())
-                .then(() => loadCases());
-        }
+    <div class="row g-3 mb-4">
 
-        function renderCases() {
-            const text = document.getElementById("search").value.toLowerCase();
-            const status = document.getElementById("filter-status").value;
-            const priority = document.getElementById("filter-priority").value;
+        <div class="col-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-top">
+                    Total cases
+                    <span class="stat-icon" style="background:#eaf0ff;color:#2864dc">
+                        <i class="bi bi-clipboard-data"></i>
+                    </span>
+                </div>
+                <div class="stat-number" id="stat-total">0</div>
+                <div class="stat-caption">All recorded discrepancies</div>
+            </div>
+        </div>
 
-            const filtered = allCases.filter(c => {
-                const haystack = [c.item_id, c.expected_lot, c.observed_lot,
-                    c.expected_shelf, c.observed_shelf, c.description || ""]
-                    .join(" ").toLowerCase();
-                return haystack.includes(text)
-                    && (!status || c.status === status)
-                    && (!priority || c.priority === priority);
-            });
+        <div class="col-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-top">
+                    Open cases
+                    <span class="stat-icon" style="background:#fff4df;color:#a56a08">
+                        <i class="bi bi-exclamation-circle"></i>
+                    </span>
+                </div>
+                <div class="stat-number" id="stat-open">0</div>
+                <div class="stat-caption">Waiting for investigation</div>
+            </div>
+        </div>
 
-            const body = document.getElementById("cases-body");
-            body.innerHTML = "";
-            filtered.forEach(c => {
-                const badge = c.priority === "High" ? "danger" : "warning";
-                body.innerHTML += `
+        <div class="col-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-top">
+                    In progress
+                    <span class="stat-icon" style="background:#e8f0ff;color:#2864c9">
+                        <i class="bi bi-search"></i>
+                    </span>
+                </div>
+                <div class="stat-number" id="stat-progress">0</div>
+                <div class="stat-caption">Currently being investigated</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-top">
+                    Closed cases
+                    <span class="stat-icon" style="background:#e4f6ec;color:#23834c">
+                        <i class="bi bi-check-circle"></i>
+                    </span>
+                </div>
+                <div class="stat-number" id="stat-closed">0</div>
+                <div class="stat-caption">Resolved discrepancies</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-lg-8">
+            <div class="panel h-100">
+                <div class="panel-heading">
+                    <div>
+                        <h2 class="panel-title">Recent discrepancy cases</h2>
+                        <div class="panel-subtitle">Latest warehouse issues recorded</div>
+                    </div>
+                    <button class="btn btn-sm btn-outline-primary" onclick="showCases()">
+                        View all
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Case</th>
+                                <th>Item</th>
+                                <th>Mismatch</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-cases"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="panel h-100">
+                <div class="panel-heading">
+                    <div>
+                        <h2 class="panel-title">Mismatch breakdown</h2>
+                        <div class="panel-subtitle">Cases grouped by discrepancy type</div>
+                    </div>
+                </div>
+
+                <div id="mismatch-breakdown"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h2 class="panel-title">Report a discrepancy</h2>
+                <div class="panel-subtitle">Create a new warehouse discrepancy case</div>
+            </div>
+            <span class="badge text-bg-light">New case</span>
+        </div>
+
+        <form id="case-form">
+            <div class="row g-3">
+
+                <div class="col-md-6 position-relative">
+                    <label class="form-label">Search inventory item *</label>
+                    <input class="form-control" id="inventory-item-search"
+                        autocomplete="off"
+                        placeholder="Search by item name or SKU..."
+                        oninput="inventoryItemSearchChanged()">
+                    <input type="hidden" id="selected-inventory-id">
+                    <div id="inventory-search-results"
+                        class="inventory-search-results"></div>
+                    <div class="form-text" id="inventory-selection-message">
+                        Select an item from your inventory to continue.
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Expected lot</label>
+                    <input class="form-control readonly-field" id="expectedLot"
+                        readonly placeholder="Auto-filled from inventory">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Expected shelf</label>
+                    <input class="form-control readonly-field" id="expectedShelf"
+                        readonly placeholder="Auto-filled from inventory">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Observed lot *</label>
+                    <input class="form-control" id="observedLot" required placeholder="Enter observed lot">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Observed shelf *</label>
+                    <input class="form-control" id="observedShelf" required placeholder="Enter observed shelf">
+                </div>
+
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+                <button class="btn btn-primary px-4" type="submit">
+                    <i class="bi bi-plus-lg me-1"></i> Create case
+                </button>
+                <span id="form-message" class="small"></span>
+            </div>
+        </form>
+    </div>
+
+</section>
+
+<!-- CASES -->
+
+<section id="cases-view" style="display:none">
+
+    <div class="panel mb-4">
+
+        <div class="panel-heading">
+            <div>
+                <h2 class="panel-title">All discrepancy cases</h2>
+                <div class="panel-subtitle">Search, filter and investigate warehouse issues</div>
+            </div>
+
+            <button class="btn btn-sm btn-outline-secondary" onclick="loadCases()">
+                <i class="bi bi-arrow-clockwise"></i> Refresh
+            </button>
+        </div>
+
+        <div class="row g-2 mb-3">
+
+            <div class="col-lg-5">
+                <input id="search" class="form-control"
+                    placeholder="Search item, shelf, lot or assignee..."
+                    oninput="renderCases()">
+            </div>
+
+            <div class="col-lg-3">
+                <select id="status-filter" class="form-select" onchange="renderCases()">
+                    <option value="">All statuses</option>
+                    <option value="open">Open</option>
+                    <option value="in_progress">In progress</option>
+                    <option value="closed">Closed</option>
+                </select>
+            </div>
+
+            <div class="col-lg-4">
+                <select id="mismatch-filter" class="form-select" onchange="renderCases()">
+                    <option value="">All mismatch types</option>
+                    <option value="lot">Lot mismatch</option>
+                    <option value="shelf">Shelf mismatch</option>
+                    <option value="both">Lot and shelf mismatch</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
                     <tr>
-                        <td>${c.id}</td>
-                        <td>${escapeHtml(c.item_id)}</td>
-                        <td>${escapeHtml(c.expected_lot)} / ${escapeHtml(c.observed_lot)}</td>
-                        <td>${escapeHtml(c.expected_shelf)} / ${escapeHtml(c.observed_shelf)}</td>
-                        <td><span class="badge text-bg-${badge}">${c.priority}</span></td>
-                        <td>
-                            <select class="form-select form-select-sm" onchange="updateStatus(${c.id}, this.value)">
-                                <option ${c.status === "Open" ? "selected" : ""}>Open</option>
-                                <option ${c.status === "In Progress" ? "selected" : ""}>In Progress</option>
-                                <option ${c.status === "Resolved" ? "selected" : ""}>Resolved</option>
-                            </select>
-                        </td>
-                    </tr>`;
-            });
+                        <th>Case</th>
+                        <th>Item</th>
+                        <th>Expected / Observed lot</th>
+                        <th>Expected / Observed shelf</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Assigned to</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="cases-body"></tbody>
+            </table>
+        </div>
 
-            document.getElementById("no-results").classList.toggle("d-none", filtered.length > 0);
+        <div id="cases-empty" class="empty-state" style="display:none">
+            No cases found.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- INVENTORY -->
+
+<section id="inventory-view" class="inventory-section">
+
+    <div class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2 class="panel-title">Warehouse inventory</h2>
+                <div class="panel-subtitle">Click any item to view and edit its details</div>
+            </div>
+
+            <button class="btn btn-sm btn-outline-secondary" onclick="loadInventory()">
+                <i class="bi bi-arrow-clockwise"></i> Refresh
+            </button>
+        </div>
+
+        <div class="row g-2 mb-3">
+
+            <div class="col-lg-5">
+                <input id="inventory-search" class="form-control"
+                    placeholder="Search SKU, item, lot or shelf..."
+                    oninput="inventorySearchChanged()">
+            </div>
+
+            <div class="col-lg-3">
+                <select id="inventory-category" class="form-select"
+                    onchange="inventoryFilterChanged()">
+                    <option value="">All categories</option>
+                </select>
+            </div>
+
+            <div class="col-lg-2">
+                <select id="inventory-stock-status" class="form-select"
+                    onchange="inventoryFilterChanged()">
+                    <option value="">All stock statuses</option>
+                    <option value="in_stock">In stock</option>
+                    <option value="low_stock">Low stock</option>
+                    <option value="out_of_stock">Out of stock</option>
+                </select>
+            </div>
+
+            <div class="col-lg-2">
+                <select id="inventory-page-size" class="form-select"
+                    onchange="inventoryPageSizeChanged()">
+                    <option value="25">25 / page</option>
+                    <option value="50" selected>50 / page</option>
+                    <option value="100">100 / page</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+            <div class="small text-muted" id="inventory-count">Loading inventory...</div>
+            <div class="small text-muted" id="inventory-page-label"></div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>Item name</th>
+                        <th>Category</th>
+                        <th>Lot number</th>
+                        <th>Shelf</th>
+                        <th>Quantity</th>
+                        <th>Stock status</th>
+                    </tr>
+                </thead>
+                <tbody id="inventory-body"></tbody>
+            </table>
+        </div>
+
+        <div id="inventory-empty" class="empty-state" style="display:none">
+            No inventory records match your filters.
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
+
+            <button id="inventory-prev" class="btn btn-outline-secondary btn-sm"
+                onclick="changeInventoryPage(-1)" disabled>
+                <i class="bi bi-chevron-left"></i> Previous
+            </button>
+
+            <div id="inventory-pagination" class="small text-muted"></div>
+
+            <button id="inventory-next" class="btn btn-outline-primary btn-sm"
+                onclick="changeInventoryPage(1)" disabled>
+                Next <i class="bi bi-chevron-right"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- CASE INVESTIGATION MODAL -->
+
+<div class="modal fade" id="case-modal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <div class="eyebrow">CASE INVESTIGATION</div>
+                    <h5 class="modal-title fw-bold" id="modal-title">Case details</h5>
+                </div>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div id="modal-details"></div>
+
+                <hr>
+
+                <h6 class="fw-bold mb-3">Investigation management</h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Assigned to</label>
+                        <input class="form-control" id="assign-input"
+                            placeholder="Team member name">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Case status</label>
+                        <select class="form-select" id="assign-status">
+                            <option value="open">Open</option>
+                            <option value="in_progress">In progress</option>
+                            <option value="closed">Closed</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button class="btn btn-primary btn-sm mt-3" onclick="saveAssignment()">
+                    Save changes
+                </button>
+
+                <hr>
+
+                <h6 class="fw-bold mb-3">Investigation notes</h6>
+
+                <div id="notes-list"></div>
+
+                <div class="mt-3">
+                    <label class="form-label">Add a note</label>
+                    <textarea class="form-control" id="note-input" rows="3"
+                        placeholder="Write investigation findings..."></textarea>
+                </div>
+
+                <div class="mt-2">
+                    <label class="form-label">Your name</label>
+                    <input class="form-control" id="note-author"
+                        placeholder="Team member name">
+                </div>
+
+                <button class="btn btn-primary btn-sm mt-3" onclick="addNote()">
+                    <i class="bi bi-send me-1"></i> Add note
+                </button>
+
+                <div id="modal-message" class="small mt-3"></div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- INVENTORY ITEM DETAILS AND EDIT MODAL -->
+
+<div class="modal fade" id="inventory-modal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <div class="eyebrow">INVENTORY MANAGEMENT</div>
+                    <h5 class="modal-title fw-bold" id="inventory-modal-title">
+                        Item details
+                    </h5>
+                </div>
+
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+                    <label class="form-label">SKU</label>
+                    <input class="form-control readonly-field" id="edit-sku" readonly>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Item name</label>
+                    <input class="form-control readonly-field"
+                        id="edit-item-name" readonly>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+                    <input class="form-control readonly-field"
+                        id="edit-category" readonly>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Lot number</label>
+                    <input class="form-control readonly-field"
+                        id="edit-lot" readonly>
+                </div>
+
+                <hr>
+
+                <div class="mb-3">
+                    <label class="form-label">Quantity</label>
+                    <input type="number" min="0" step="1"
+                        class="form-control" id="edit-quantity">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Shelf location</label>
+                    <input type="text" class="form-control" id="edit-shelf">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Reorder level</label>
+                    <input type="number" min="0" step="1"
+                        class="form-control" id="edit-reorder-level">
+                </div>
+
+                <div id="inventory-edit-message" class="small"></div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-outline-secondary"
+                    data-bs-dismiss="modal">Cancel</button>
+
+                <button class="btn btn-primary" id="save-inventory-button"
+                    onclick="saveInventoryItem()">
+                    <i class="bi bi-check-lg me-1"></i> Save changes
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// API CONFIGURATION
+
+const API_BASE = "http://127.0.0.1:5000/api";
+
+const CASES_API = API_BASE + "/cases";
+
+let allCases = [];
+let currentCaseId = null;
+let caseModal = null;
+let inventoryModal = null;
+let selectedInventoryItemId = null;
+let selectedCaseInventoryItemId = null;
+let inventoryItemSearchTimer = null;
+let inventorySearchResults = [];
+
+
+// API REQUEST HELPER
+
+async function apiRequest(url, options = {}) {
+    const response = await fetch(url, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...(options.headers || {})
         }
+    });
 
-        function loadCases() {
-            fetch(API)
-                .then(response => response.json())
-                .then(cases => {
-                    allCases = cases;
-                    loadStats();
-                    renderCases();
-                });
-        }
+    const data = await response.json().catch(() => ({}));
 
-        function submitCase() {
-            const fields = ["item_id", "expected_lot", "observed_lot", "expected_shelf", "observed_shelf", "description"];
-            const data = {};
-            fields.forEach(f => data[f] = document.getElementById(f).value);
+    if (!response.ok) {
+        throw new Error(
+            data.error || data.message || "Request failed."
+        );
+    }
 
-            const result = document.getElementById("result");
+    return data;
+}
 
-            if (!data.item_id || !data.expected_lot || !data.observed_lot || !data.expected_shelf || !data.observed_shelf) {
-                result.className = "alert alert-warning mt-3";
-                result.textContent = "Please fill in all fields except the description.";
-                return;
+
+// GENERAL HELPERS
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function formatStatus(status) {
+    return {
+        open: "Open",
+        in_progress: "In progress",
+        closed: "Closed"
+    }[status] || status;
+}
+
+function statusBadge(status) {
+    return `<span class="status-pill status-${escapeHTML(status)}">
+        ${escapeHTML(formatStatus(status))}
+    </span>`;
+}
+
+function priorityBadge(priority) {
+    const value = Number(priority);
+
+    return `<span class="priority-pill priority-${value}">
+        ${value} / 8
+    </span>`;
+}
+
+function mismatchLabel(type) {
+    return {
+        lot: "Lot mismatch",
+        shelf: "Shelf mismatch",
+        both: "Lot + shelf",
+        none: "No mismatch"
+    }[type] || type;
+}
+
+function formatDate(date) {
+    if (!date) return "Not available";
+
+    const parsed = new Date(date);
+
+    if (Number.isNaN(parsed.getTime())) return "Not available";
+
+    return parsed.toLocaleString();
+}
+
+function showMessage(id, message, success = true) {
+    const element = document.getElementById(id);
+
+    element.textContent = message;
+
+    element.className = success
+        ? "small text-success mt-3"
+        : "small text-danger mt-3";
+}
+
+
+// NAVIGATION
+
+function showDashboard(updateHistory = true) {
+    document.getElementById("dashboard-view").style.display = "block";
+    document.getElementById("cases-view").style.display = "none";
+    document.getElementById("inventory-view").classList.remove("show");
+    document.getElementById("page-title").textContent = "Dashboard overview";
+    setActiveNavigation(0);
+
+    if (updateHistory) {
+        history.pushState({ page: "dashboard" }, "", "#dashboard");
+    }
+}
+
+function showCases(updateHistory = true) {
+    document.getElementById("dashboard-view").style.display = "none";
+    document.getElementById("cases-view").style.display = "block";
+    document.getElementById("inventory-view").classList.remove("show");
+    document.getElementById("page-title").textContent = "Discrepancy cases";
+    setActiveNavigation(1);
+    renderCases();
+
+    if (updateHistory) {
+        history.pushState({ page: "cases" }, "", "#cases");
+    }
+}
+
+function showInventory(updateHistory = true) {
+    document.getElementById("dashboard-view").style.display = "none";
+    document.getElementById("cases-view").style.display = "none";
+    document.getElementById("inventory-view").classList.add("show");
+    document.getElementById("page-title").textContent = "Warehouse inventory";
+    setActiveNavigation(2);
+
+    if (updateHistory) {
+        history.pushState({ page: "inventory" }, "", "#inventory");
+    }
+
+    loadInventory();
+}
+
+function setActiveNavigation(index) {
+    document.querySelectorAll(".side-link").forEach((link, i) => {
+        link.classList.toggle("active", i === index);
+    });
+}
+
+function restorePageFromURL() {
+    const page = window.location.hash.replace("#", "").toLowerCase();
+
+    if (page === "inventory") {
+        showInventory(false);
+    } else if (page === "cases") {
+        showCases(false);
+    } else {
+        showDashboard(false);
+    }
+}
+
+window.addEventListener("popstate", restorePageFromURL);
+window.addEventListener("hashchange", restorePageFromURL);
+
+
+// DASHBOARD SUMMARY
+
+async function loadSummary() {
+    const summary = await apiRequest(API_BASE + "/summary");
+
+    document.getElementById("stat-total").textContent =
+        summary.totalCases ?? 0;
+
+    document.getElementById("stat-open").textContent =
+        summary.byStatus?.open ?? 0;
+
+    document.getElementById("stat-progress").textContent =
+        summary.byStatus?.in_progress ?? 0;
+
+    document.getElementById("stat-closed").textContent =
+        summary.byStatus?.closed ?? 0;
+
+    const types = summary.byMismatchType || {};
+
+    const total = Object.values(types).reduce(
+        (sum, value) => sum + value, 0
+    );
+
+    const breakdown = [
+        { name: "Lot mismatch", key: "lot", color: "#2864dc" },
+        { name: "Shelf mismatch", key: "shelf", color: "#e3a23b" },
+        { name: "Both mismatches", key: "both", color: "#d75b55" }
+    ];
+
+    document.getElementById("mismatch-breakdown").innerHTML =
+        breakdown.map(item => {
+            const count = types[item.key] || 0;
+            const percent = total ? (count / total) * 100 : 0;
+
+            return `
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between small mb-2">
+                        <span>${item.name}</span>
+                        <strong>${count}</strong>
+                    </div>
+
+                    <div class="progress" style="height:8px">
+                        <div class="progress-bar"
+                            style="width:${percent}%;background:${item.color}">
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+}
+
+
+// LOAD CASES
+
+async function loadCases() {
+    try {
+        allCases = await apiRequest(CASES_API);
+
+        renderCases();
+        renderRecentCases();
+
+        await loadSummary();
+
+    } catch (error) {
+        console.error(error);
+        alert("Could not load cases: " + error.message);
+    }
+}
+
+
+// RECENT CASES
+
+function renderRecentCases() {
+    const recent = [...allCases].slice(0, 5);
+    const body = document.getElementById("recent-cases");
+
+    if (!recent.length) {
+        body.innerHTML = `
+            <tr>
+                <td colspan="6" class="text-center text-muted">
+                    No cases have been recorded.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    body.innerHTML = recent.map(c => `
+        <tr>
+            <td><span class="case-id">#${c.id}</span></td>
+            <td><span class="item-name">${escapeHTML(c.itemName)}</span></td>
+            <td>${escapeHTML(mismatchLabel(c.mismatchType))}</td>
+            <td>${priorityBadge(c.priority)}</td>
+            <td>${statusBadge(c.status)}</td>
+            <td>
+                <button class="view-btn" onclick="openCase(${c.id})">
+                    <i class="bi bi-arrow-up-right"></i>
+                </button>
+            </td>
+        </tr>
+    `).join("");
+}
+
+
+// FILTER AND RENDER CASES
+
+function renderCases() {
+    const search = (
+        document.getElementById("search")?.value || ""
+    ).toLowerCase();
+
+    const status = document.getElementById("status-filter")?.value || "";
+    const mismatch = document.getElementById("mismatch-filter")?.value || "";
+
+    const filtered = allCases.filter(c => {
+        const haystack = [
+            c.itemName,
+            c.expectedLot,
+            c.observedLot,
+            c.expectedShelf,
+            c.observedShelf,
+            c.assignedTo || ""
+        ].join(" ").toLowerCase();
+
+        return haystack.includes(search)
+            && (!status || c.status === status)
+            && (!mismatch || c.mismatchType === mismatch);
+    });
+
+    const body = document.getElementById("cases-body");
+    const empty = document.getElementById("cases-empty");
+
+    body.innerHTML = filtered.map(c => `
+        <tr>
+            <td><span class="case-id">#${c.id}</span></td>
+            <td><span class="item-name">${escapeHTML(c.itemName)}</span></td>
+            <td>${escapeHTML(c.expectedLot)} / ${escapeHTML(c.observedLot)}</td>
+            <td>${escapeHTML(c.expectedShelf)} / ${escapeHTML(c.observedShelf)}</td>
+            <td>${priorityBadge(c.priority)}</td>
+            <td>${statusBadge(c.status)}</td>
+            <td>${escapeHTML(c.assignedTo || "Unassigned")}</td>
+            <td>
+                <button class="view-btn" onclick="openCase(${c.id})">
+                    View <i class="bi bi-arrow-right"></i>
+                </button>
+            </td>
+        </tr>
+    `).join("");
+
+    empty.style.display = filtered.length ? "none" : "block";
+}
+
+
+// INVENTORY ITEM SEARCH FOR THE DISCREPANCY FORM
+
+function inventoryItemSearchChanged() {
+    const input = document.getElementById("inventory-item-search");
+    const query = input.value.trim();
+
+    selectedCaseInventoryItemId = null;
+    document.getElementById("selected-inventory-id").value = "";
+    document.getElementById("expectedLot").value = "";
+    document.getElementById("expectedShelf").value = "";
+    document.getElementById("inventory-selection-message").textContent =
+        "Select an item from your inventory to continue.";
+
+    const resultsBox = document.getElementById("inventory-search-results");
+    resultsBox.classList.remove("show");
+    resultsBox.innerHTML = "";
+    inventorySearchResults = [];
+
+    clearTimeout(inventoryItemSearchTimer);
+
+    if (query.length < 2) {
+        return;
+    }
+
+    inventoryItemSearchTimer = setTimeout(async () => {
+        try {
+            const results = await apiRequest(
+                API_BASE + "/inventory/search?q=" + encodeURIComponent(query)
+            );
+
+            if (input.value.trim() !== query) return;
+
+            inventorySearchResults = results || [];
+
+            if (!inventorySearchResults.length) {
+                resultsBox.innerHTML = `
+                    <div class="p-3 small text-muted">
+                        No matching inventory items found.
+                    </div>
+                `;
+            } else {
+                resultsBox.innerHTML = inventorySearchResults.map(item => `
+                    <button type="button"
+                        class="inventory-search-option"
+                        onclick="selectInventoryItem(${Number(item.id)})">
+                        <strong>${escapeHTML(item.itemName)} (${escapeHTML(item.sku)})</strong>
+                        <small>
+                            Lot: ${escapeHTML(item.lot)}
+                            &nbsp; | &nbsp;
+                            Shelf: ${escapeHTML(item.shelf)}
+                            &nbsp; | &nbsp;
+                            ${escapeHTML(item.category)}
+                        </small>
+                    </button>
+                `).join("");
             }
 
-            fetch(API, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(data)
-            })
-                .then(response => response.json())
-                .then(reply => {
-                    result.className = "alert alert-success mt-3";
-                    result.textContent = reply.message;
-                    fields.forEach(f => document.getElementById(f).value = "");
-                    loadCases();
-                })
-                .catch(() => {
-                    result.className = "alert alert-danger mt-3";
-                    result.textContent = "Could not reach the backend.";
-                });
-        }
+            resultsBox.classList.add("show");
 
-        loadCases();
-    </script>
+        } catch (error) {
+            resultsBox.innerHTML = `
+                <div class="p-3 small text-danger">
+                    ${escapeHTML(error.message)}
+                </div>
+            `;
+            resultsBox.classList.add("show");
+        }
+    }, 250);
+}
+
+
+function selectInventoryItem(id) {
+    const item = inventorySearchResults.find(
+        record => Number(record.id) === Number(id)
+    );
+
+    if (!item) return;
+
+    selectedCaseInventoryItemId = item.id;
+    document.getElementById("selected-inventory-id").value = item.id;
+    document.getElementById("inventory-item-search").value =
+        `${item.itemName} (${item.sku})`;
+    document.getElementById("expectedLot").value = item.lot;
+    document.getElementById("expectedShelf").value = item.shelf;
+    document.getElementById("inventory-selection-message").textContent =
+        `Selected ${item.itemName}. Expected values are taken from inventory.`;
+
+    const resultsBox = document.getElementById("inventory-search-results");
+    resultsBox.classList.remove("show");
+    resultsBox.innerHTML = "";
+}
+
+
+// CREATE CASE
+
+async function submitCase(event) {
+    event.preventDefault();
+
+    if (!selectedCaseInventoryItemId) {
+        showMessage(
+            "form-message",
+            "Search for and select an inventory item first.",
+            false
+        );
+        return;
+    }
+
+    const data = {
+        inventoryId: selectedCaseInventoryItemId,
+        observedLot: document.getElementById("observedLot").value.trim(),
+        observedShelf: document.getElementById("observedShelf").value.trim()
+    };
+
+    try {
+        const result = await apiRequest(CASES_API, {
+            method: "POST",
+            body: JSON.stringify(data)
+        });
+
+        showMessage(
+            "form-message",
+            "Case #" + result.id + " created successfully."
+        );
+
+        document.getElementById("case-form").reset();
+        selectedCaseInventoryItemId = null;
+        document.getElementById("selected-inventory-id").value = "";
+        document.getElementById("inventory-selection-message").textContent =
+            "Select an item from your inventory to continue.";
+        document.getElementById("inventory-search-results").classList.remove("show");
+
+        await loadCases();
+
+    } catch (error) {
+        showMessage("form-message", error.message, false);
+    }
+}
+
+
+// OPEN CASE INVESTIGATION
+
+async function openCase(id) {
+    try {
+        const c = await apiRequest(CASES_API + "/" + id);
+
+        currentCaseId = id;
+
+        document.getElementById("modal-title").textContent =
+            "Case #" + c.id + " investigation";
+
+        document.getElementById("modal-details").innerHTML = `
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <div class="small text-muted">Item</div>
+                    <strong>${escapeHTML(c.itemName)}</strong>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="small text-muted">Mismatch type</div>
+                    <strong>${escapeHTML(mismatchLabel(c.mismatchType))}</strong>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="small text-muted">Expected / Observed lot</div>
+                    <strong>${escapeHTML(c.expectedLot)} / ${escapeHTML(c.observedLot)}</strong>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="small text-muted">Expected / Observed shelf</div>
+                    <strong>${escapeHTML(c.expectedShelf)} / ${escapeHTML(c.observedShelf)}</strong>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="small text-muted">Priority</div>
+                    ${priorityBadge(c.priority)}
+                </div>
+
+                <div class="col-md-6">
+                    <div class="small text-muted">Created</div>
+                    <strong>${escapeHTML(formatDate(c.createdAt))}</strong>
+                </div>
+
+            </div>
+        `;
+
+        document.getElementById("assign-input").value =
+            c.assignedTo || "";
+
+        document.getElementById("assign-status").value =
+            c.status;
+
+        renderNotes(c.notes || []);
+
+        document.getElementById("modal-message").textContent = "";
+
+        caseModal.show();
+
+    } catch (error) {
+        alert("Could not open case: " + error.message);
+    }
+}
+
+
+// RENDER INVESTIGATION NOTES
+
+function renderNotes(notes) {
+    const list = document.getElementById("notes-list");
+
+    if (!notes.length) {
+        list.innerHTML = `
+            <p class="small text-muted">
+                No investigation notes yet.
+            </p>
+        `;
+        return;
+    }
+
+    list.innerHTML = notes.map(note => `
+        <div class="note-card">
+            <div class="d-flex justify-content-between flex-wrap gap-2">
+                <strong class="small">${escapeHTML(note.by)}</strong>
+                <span class="note-meta">${escapeHTML(formatDate(note.date))}</span>
+            </div>
+
+            <div class="note-text">${escapeHTML(note.text)}</div>
+        </div>
+    `).join("");
+}
+
+
+// SAVE ASSIGNMENT AND STATUS
+
+async function saveAssignment() {
+    if (!currentCaseId) return;
+
+    const data = {
+        assignedTo:
+            document.getElementById("assign-input").value.trim() || null,
+
+        status:
+            document.getElementById("assign-status").value
+    };
+
+    try {
+        await apiRequest(CASES_API + "/" + currentCaseId, {
+            method: "PUT",
+            body: JSON.stringify(data)
+        });
+
+        showMessage("modal-message", "Case updated successfully.");
+
+        await loadCases();
+
+    } catch (error) {
+        showMessage("modal-message", error.message, false);
+    }
+}
+
+
+// ADD INVESTIGATION NOTE
+
+async function addNote() {
+    if (!currentCaseId) return;
+
+    const text = document.getElementById("note-input").value.trim();
+    const by = document.getElementById("note-author").value.trim();
+
+    if (!text || !by) {
+        showMessage(
+            "modal-message",
+            "Enter both a note and your name.",
+            false
+        );
+        return;
+    }
+
+    try {
+        const result = await apiRequest(
+            CASES_API + "/" + currentCaseId + "/notes",
+            {
+                method: "POST",
+                body: JSON.stringify({ text, by })
+            }
+        );
+
+        document.getElementById("note-input").value = "";
+
+        renderNotes(result.notes || []);
+
+        showMessage("modal-message", "Investigation note added.");
+
+        await loadCases();
+
+    } catch (error) {
+        showMessage("modal-message", error.message, false);
+    }
+}
+
+
+// INVENTORY PAGINATION
+
+let inventoryPage = 1;
+let inventorySearchTimer = null;
+let inventoryRequestNumber = 0;
+
+
+function inventorySearchChanged() {
+    clearTimeout(inventorySearchTimer);
+
+    inventorySearchTimer = setTimeout(() => {
+        inventoryPage = 1;
+        loadInventory();
+    }, 300);
+}
+
+
+function inventoryFilterChanged() {
+    inventoryPage = 1;
+    loadInventory();
+}
+
+
+function inventoryPageSizeChanged() {
+    inventoryPage = 1;
+    loadInventory();
+}
+
+
+function changeInventoryPage(direction) {
+    inventoryPage += direction;
+
+    if (inventoryPage < 1) {
+        inventoryPage = 1;
+    }
+
+    loadInventory();
+}
+
+
+// LOAD INVENTORY
+
+async function loadInventory() {
+    const requestNumber = ++inventoryRequestNumber;
+
+    const body = document.getElementById("inventory-body");
+
+    const search =
+        document.getElementById("inventory-search").value.trim();
+
+    const category =
+        document.getElementById("inventory-category").value;
+
+    const stockStatus =
+        document.getElementById("inventory-stock-status").value;
+
+    const perPage = Number(
+        document.getElementById("inventory-page-size").value || 50
+    );
+
+    const params = new URLSearchParams({
+        page: String(inventoryPage),
+        per_page: String(perPage),
+        search,
+        category,
+        stock_status: stockStatus
+    });
+
+    body.innerHTML = `
+        <tr>
+            <td colspan="7" class="text-muted">Loading inventory...</td>
+        </tr>
+    `;
+
+    try {
+        const result = await apiRequest(
+            API_BASE + "/inventory?" + params.toString()
+        );
+
+        if (requestNumber !== inventoryRequestNumber) return;
+
+        const records = result.items || [];
+
+        const categorySelect =
+            document.getElementById("inventory-category");
+
+        const selectedCategory = categorySelect.value;
+
+        const categories = result.categories || [];
+
+        categorySelect.innerHTML =
+            `<option value="">All categories</option>` +
+            categories.map(value => `
+                <option value="${escapeHTML(value)}">
+                    ${escapeHTML(value)}
+                </option>
+            `).join("");
+
+        categorySelect.value = selectedCategory;
+
+        const statusLabels = {
+            in_stock: "In stock",
+            low_stock: "Low stock",
+            out_of_stock: "Out of stock"
+        };
+
+        const statusClass = {
+            in_stock: "text-bg-success",
+            low_stock: "text-bg-warning",
+            out_of_stock: "text-bg-danger"
+        };
+
+        body.innerHTML = records.map(item => {
+            const status = item.stockStatus || "in_stock";
+
+            return `
+                <tr class="inventory-row"
+                    onclick="openInventoryItem(${Number(item.id)})"
+                    title="Click to view and edit item">
+
+                    <td><strong>${escapeHTML(item.sku)}</strong></td>
+                    <td>${escapeHTML(item.itemName)}</td>
+                    <td>${escapeHTML(item.category)}</td>
+                    <td>${escapeHTML(item.lot)}</td>
+                    <td>${escapeHTML(item.shelf)}</td>
+
+                    <td>
+                        ${Number(item.quantity).toLocaleString()}
+                        ${escapeHTML(item.unit)}
+                    </td>
+
+                    <td>
+                        <span class="badge ${statusClass[status] || "text-bg-secondary"}">
+                            ${statusLabels[status] || escapeHTML(status)}
+                        </span>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+
+        document.getElementById("inventory-empty").style.display =
+            records.length ? "none" : "block";
+
+        const startNumber = records.length
+            ? (result.page - 1) * result.perPage + 1
+            : 0;
+
+        const endNumber =
+            (result.page - 1) * result.perPage + records.length;
+
+        document.getElementById("inventory-count").textContent =
+            `Showing ${startNumber.toLocaleString()}-${endNumber.toLocaleString()} of ${Number(result.total).toLocaleString()} items`;
+
+        document.getElementById("inventory-page-label").textContent =
+            `Page ${result.page} of ${Math.max(result.totalPages, 1)}`;
+
+        document.getElementById("inventory-pagination").textContent =
+            `${Number(result.total).toLocaleString()} matching records`;
+
+        document.getElementById("inventory-prev").disabled =
+            result.page <= 1;
+
+        document.getElementById("inventory-next").disabled =
+            result.totalPages === 0 ||
+            result.page >= result.totalPages;
+
+        inventoryPage = result.page || 1;
+
+    } catch (error) {
+        if (requestNumber !== inventoryRequestNumber) return;
+
+        body.innerHTML = `
+            <tr>
+                <td colspan="7" class="text-danger">
+                    ${escapeHTML(error.message)}
+                </td>
+            </tr>
+        `;
+
+        document.getElementById("inventory-count").textContent =
+            "Could not load inventory";
+
+        document.getElementById("inventory-pagination").textContent = "";
+    }
+}
+
+
+// OPEN INVENTORY ITEM DETAILS
+
+async function openInventoryItem(id) {
+    try {
+        const result = await apiRequest(
+            API_BASE + "/inventory/" + id
+        );
+
+        const item = result.item || result;
+
+        selectedInventoryItemId = item.id;
+
+        document.getElementById("inventory-modal-title").textContent =
+            item.itemName || "Item details";
+
+        document.getElementById("edit-sku").value = item.sku || "";
+        document.getElementById("edit-item-name").value =
+            item.itemName || "";
+
+        document.getElementById("edit-category").value =
+            item.category || "";
+
+        document.getElementById("edit-lot").value = item.lot || "";
+
+        document.getElementById("edit-quantity").value =
+            item.quantity ?? 0;
+
+        document.getElementById("edit-shelf").value =
+            item.shelf || "";
+
+        document.getElementById("edit-reorder-level").value =
+            item.reorderLevel ?? 0;
+
+        document.getElementById("inventory-edit-message").textContent = "";
+
+        inventoryModal.show();
+
+    } catch (error) {
+        alert("Could not load inventory item: " + error.message);
+    }
+}
+
+
+// SAVE INVENTORY ITEM
+
+async function saveInventoryItem() {
+    if (!selectedInventoryItemId) return;
+
+    const quantity =
+        document.getElementById("edit-quantity").value;
+
+    const shelf =
+        document.getElementById("edit-shelf").value.trim();
+
+    const reorderLevel =
+        document.getElementById("edit-reorder-level").value;
+
+    if (
+        quantity === "" ||
+        shelf === "" ||
+        reorderLevel === "" ||
+        Number(quantity) < 0 ||
+        Number(reorderLevel) < 0 ||
+        !Number.isInteger(Number(quantity)) ||
+        !Number.isInteger(Number(reorderLevel))
+    ) {
+        showMessage(
+            "inventory-edit-message",
+            "Enter a valid quantity, shelf and reorder level.",
+            false
+        );
+        return;
+    }
+
+    const saveButton =
+        document.getElementById("save-inventory-button");
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    try {
+        await apiRequest(
+            API_BASE + "/inventory/" + selectedInventoryItemId,
+            {
+                method: "PUT",
+                body: JSON.stringify({
+                    quantity: Number(quantity),
+                    shelf: shelf,
+                    reorderLevel: Number(reorderLevel)
+                })
+            }
+        );
+
+        showMessage(
+            "inventory-edit-message",
+            "Inventory item saved successfully."
+        );
+
+        await loadInventory();
+
+        setTimeout(() => {
+            inventoryModal.hide();
+        }, 800);
+
+    } catch (error) {
+        showMessage(
+            "inventory-edit-message",
+            error.message,
+            false
+        );
+
+    } finally {
+        saveButton.disabled = false;
+        saveButton.innerHTML =
+            '<i class="bi bi-check-lg me-1"></i> Save changes';
+    }
+}
+
+
+// REFRESH DATA
+
+async function refreshData() {
+    await loadCases();
+
+    if (
+        document.getElementById("inventory-view")
+            .classList.contains("show")
+    ) {
+        await loadInventory();
+    }
+}
+
+
+// FORM EVENT
+
+document.getElementById("case-form").addEventListener(
+    "submit",
+    submitCase
+);
+
+
+// HIDE SEARCH RESULTS WHEN CLICKING OUTSIDE
+
+document.addEventListener("click", event => {
+    const searchArea = document.getElementById("inventory-item-search");
+    const results = document.getElementById("inventory-search-results");
+
+    if (
+        searchArea &&
+        results &&
+        !searchArea.contains(event.target) &&
+        !results.contains(event.target)
+    ) {
+        results.classList.remove("show");
+    }
+});
+
+
+// INITIALIZE APPLICATION
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    caseModal = new bootstrap.Modal(
+        document.getElementById("case-modal")
+    );
+
+    inventoryModal = new bootstrap.Modal(
+        document.getElementById("inventory-modal")
+    );
+
+    restorePageFromURL();
+    loadCases();
+
+});
+
+</script>
+
 </body>
 </html>
