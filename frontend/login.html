@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartStock | Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #14243b;
+            --blue: #2864dc;
+            --bg: #f4f6fa;
+            --muted: #78869a;
+            --border: #e7ebf1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            color: #26354a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .brand {
+            text-align: center;
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .brand span {
+            color: var(--blue);
+        }
+
+        .brand-icon {
+            color: var(--blue);
+            margin-right: 7px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .login-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 34px;
+            box-shadow: 0 12px 40px rgba(20, 36, 59, 0.07);
+        }
+
+        .login-title {
+            font-size: 23px;
+            font-weight: 750;
+            margin-bottom: 7px;
+        }
+
+        .login-description {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 27px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #536176;
+        }
+
+        .form-control {
+            padding: 12px;
+            border-radius: 8px;
+            border-color: #dfe5ed;
+            font-size: 13px;
+        }
+
+        .form-control:focus {
+            border-color: #83a9f8;
+            box-shadow: 0 0 0 3px #eaf0ff;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+        }
+
+        .form-check-label {
+            font-size: 12px;
+            color: #536176;
+        }
+
+        .forgot-link {
+            font-size: 12px;
+            color: var(--blue);
+            text-decoration: none;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--blue);
+            color: white;
+            border: 0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 650;
+            margin-top: 25px;
+        }
+
+        .login-btn:hover {
+            background: #1c50bb;
+        }
+
+        .security-note {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        @media(max-width: 480px) {
+            .login-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-wrapper">
+
+    <div class="brand">
+        <i class="bi bi-box-seam brand-icon"></i>
+        Smart<span>Stock</span>
+    </div>
+
+    <div class="subtitle">
+        Warehouse Operations Management
+    </div>
+
+    <div class="login-card">
+
+        <h1 class="login-title">Welcome back</h1>
+
+        <p class="login-description">
+            Sign in to access your SmartStock workspace.
+        </p>
+
+        <form id="login-form">
+
+            <div class="mb-3">
+                <label class="form-label" for="email">
+                    Email address
+                </label>
+
+                <input
+                    type="email"
+                    class="form-control"
+                    id="email"
+                    placeholder="employee@company.com"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="password">
+                    Password
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        class="form-control"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        id="toggle-password"
+                        aria-label="Show password"
+                    >
+                        <i class="bi bi-eye"></i>
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div class="form-check">
+                    <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="remember"
+                    >
+
+                    <label class="form-check-label" for="remember">
+                        Remember me
+                    </label>
+                </div>
+
+                <a href="#" class="forgot-link" id="forgot-password">
+                    Forgot password?
+                </a>
+
+            </div>
+
+            <button type="submit" class="login-btn">
+                <i class="bi bi-box-arrow-in-right me-2"></i>
+                Sign in
+            </button>
+
+            <div id="login-message"
+                 class="small mt-3"
+                 role="status"
+                 aria-live="polite">
+            </div>
+
+        </form>
+
+        <div class="security-note">
+            <i class="bi bi-shield-lock me-1"></i>
+            Secure employee access
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © 2026 SmartStock. All rights reserved.
+    </div>
+
+</div>
+
+<script>
+    const password = document.getElementById("password");
+    const toggle = document.getElementById("toggle-password");
+
+    toggle.addEventListener("click", function () {
+        const showing = password.type === "text";
+
+        password.type = showing ? "password" : "text";
+
+        toggle.innerHTML = showing
+            ? '<i class="bi bi-eye"></i>'
+            : '<i class="bi bi-eye-slash"></i>';
+
+        toggle.setAttribute(
+            "aria-label",
+            showing ? "Show password" : "Hide password"
+        );
+    });
+
+    document.getElementById("login-form")
+        .addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const message = document.getElementById("login-message");
+
+            message.className = "small mt-3 text-warning";
+            message.textContent =
+                "Authentication is not connected yet. AWS Cognito integration is the next step.";
+        });
+
+    document.getElementById("forgot-password")
+        .addEventListener("click", function (event) {
+            event.preventDefault();
+
+            document.getElementById("login-message").className =
+                "small mt-3 text-info";
+
+            document.getElementById("login-message").textContent =
+                "Password recovery will be available after AWS Cognito integration.";
+        });
+</script>
+
+</body>
+</html>
