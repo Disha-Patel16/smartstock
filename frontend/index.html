@@ -86,6 +86,28 @@
         </div>
 
         <h3 class="mt-5">All cases</h3>
+
+        <div class="row g-2 mb-3">
+            <div class="col-md-6">
+                <input type="text" class="form-control" id="search" placeholder="Search item, lot, shelf or description..." oninput="renderCases()">
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" id="filter-status" onchange="renderCases()">
+                    <option value="">All statuses</option>
+                    <option>Open</option>
+                    <option>In Progress</option>
+                    <option>Resolved</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" id="filter-priority" onchange="renderCases()">
+                    <option value="">All priorities</option>
+                    <option>High</option>
+                    <option>Medium</option>
+                </select>
+            </div>
+        </div>
+
         <table class="table table-striped">
             <thead>
                 <tr>
@@ -99,11 +121,13 @@
             </thead>
             <tbody id="cases-body"></tbody>
         </table>
+        <p id="no-results" class="text-muted d-none">No cases match your search.</p>
     </div>
 
     <script>
         const BASE = "http://127.0.0.1:5000/api";
         const API = BASE + "/cases";
+        let allCases = [];
 
         function escapeHtml(text) {
             const div = document.createElement("div");
@@ -132,31 +156,51 @@
                 .then(() => loadCases());
         }
 
+        function renderCases() {
+            const text = document.getElementById("search").value.toLowerCase();
+            const status = document.getElementById("filter-status").value;
+            const priority = document.getElementById("filter-priority").value;
+
+            const filtered = allCases.filter(c => {
+                const haystack = [c.item_id, c.expected_lot, c.observed_lot,
+                    c.expected_shelf, c.observed_shelf, c.description || ""]
+                    .join(" ").toLowerCase();
+                return haystack.includes(text)
+                    && (!status || c.status === status)
+                    && (!priority || c.priority === priority);
+            });
+
+            const body = document.getElementById("cases-body");
+            body.innerHTML = "";
+            filtered.forEach(c => {
+                const badge = c.priority === "High" ? "danger" : "warning";
+                body.innerHTML += `
+                    <tr>
+                        <td>${c.id}</td>
+                        <td>${escapeHtml(c.item_id)}</td>
+                        <td>${escapeHtml(c.expected_lot)} / ${escapeHtml(c.observed_lot)}</td>
+                        <td>${escapeHtml(c.expected_shelf)} / ${escapeHtml(c.observed_shelf)}</td>
+                        <td><span class="badge text-bg-${badge}">${c.priority}</span></td>
+                        <td>
+                            <select class="form-select form-select-sm" onchange="updateStatus(${c.id}, this.value)">
+                                <option ${c.status === "Open" ? "selected" : ""}>Open</option>
+                                <option ${c.status === "In Progress" ? "selected" : ""}>In Progress</option>
+                                <option ${c.status === "Resolved" ? "selected" : ""}>Resolved</option>
+                            </select>
+                        </td>
+                    </tr>`;
+            });
+
+            document.getElementById("no-results").classList.toggle("d-none", filtered.length > 0);
+        }
+
         function loadCases() {
             fetch(API)
                 .then(response => response.json())
                 .then(cases => {
-                    const body = document.getElementById("cases-body");
+                    allCases = cases;
                     loadStats();
-                    body.innerHTML = "";
-                    cases.forEach(c => {
-                        const badge = c.priority === "High" ? "danger" : "warning";
-                        body.innerHTML += `
-                            <tr>
-                                <td>${c.id}</td>
-                                <td>${escapeHtml(c.item_id)}</td>
-                                <td>${escapeHtml(c.expected_lot)} / ${escapeHtml(c.observed_lot)}</td>
-                                <td>${escapeHtml(c.expected_shelf)} / ${escapeHtml(c.observed_shelf)}</td>
-                                <td><span class="badge text-bg-${badge}">${c.priority}</span></td>
-                                <td>
-                                    <select class="form-select form-select-sm" onchange="updateStatus(${c.id}, this.value)">
-                                        <option ${c.status === "Open" ? "selected" : ""}>Open</option>
-                                        <option ${c.status === "In Progress" ? "selected" : ""}>In Progress</option>
-                                        <option ${c.status === "Resolved" ? "selected" : ""}>Resolved</option>
-                                    </select>
-                                </td>
-                            </tr>`;
-                    });
+                    renderCases();
                 });
         }
 
