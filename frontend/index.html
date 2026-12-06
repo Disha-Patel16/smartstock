@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartStock</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1">SmartStock</span>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1>Warehouse Discrepancy Dashboard</h1>
+                <div class="row g-3 mt-2">
+            <div class="col-md-3">
+                <div class="card text-bg-primary">
+                    <div class="card-body">
+                        <div>Total cases</div>
+                        <h2 id="stat-total">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-bg-warning">
+                    <div class="card-body">
+                        <div>Open cases</div>
+                        <h2 id="stat-open">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-bg-danger">
+                    <div class="card-body">
+                        <div>High priority</div>
+                        <h2 id="stat-high">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-bg-success">
+                    <div class="card-body">
+                        <div>Resolved</div>
+                        <h2 id="stat-resolved">0</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">Report a discrepancy</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Item ID</label>
+                        <input type="text" class="form-control" id="item_id">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Expected lot</label>
+                        <input type="text" class="form-control" id="expected_lot">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Observed lot</label>
+                        <input type="text" class="form-control" id="observed_lot">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Expected shelf</label>
+                        <input type="text" class="form-control" id="expected_shelf">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Observed shelf</label>
+                        <input type="text" class="form-control" id="observed_shelf">
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="description" rows="2"></textarea>
+                    </div>
+                </div>
+                <button class="btn btn-primary mt-3" onclick="submitCase()">Submit case</button>
+                <div id="result" class="mt-3"></div>
+            </div>
+        </div>
+
+        <h3 class="mt-5">All cases</h3>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Item</th>
+                    <th>Lot (expected / observed)</th>
+                    <th>Shelf (expected / observed)</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="cases-body"></tbody>
+        </table>
+    </div>
+
+    <script>
+        const API = "http://127.0.0.1:5000/api/cases";
+
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+                function loadStats() {
+            fetch("http://127.0.0.1:5000/api/stats")
+                .then(response => response.json())
+                .then(s => {
+                    document.getElementById("stat-total").textContent = s.total;
+                    document.getElementById("stat-open").textContent = s.open;
+                    document.getElementById("stat-high").textContent = s.high_priority;
+                    document.getElementById("stat-resolved").textContent = s.resolved;
+                });
+        }
+
+        function loadCases() {
+            fetch(API)
+                .then(response => response.json())
+                .then(cases => {
+                    const body = document.getElementById("cases-body");
+
+                    loadStats();
+
+                    body.innerHTML = "";
+                    cases.forEach(c => {
+                        const badge = c.priority === "High" ? "danger" : "warning";
+                        body.innerHTML += `
+                            <tr>
+                                <td>${c.id}</td>
+                                <td>${escapeHtml(c.item_id)}</td>
+                                <td>${escapeHtml(c.expected_lot)} / ${escapeHtml(c.observed_lot)}</td>
+                                <td>${escapeHtml(c.expected_shelf)} / ${escapeHtml(c.observed_shelf)}</td>
+                                <td><span class="badge text-bg-${badge}">${c.priority}</span></td>
+                                <td>${c.status}</td>
+                            </tr>`;
+                    });
+                });
+        }
+
+        function submitCase() {
+            const fields = ["item_id", "expected_lot", "observed_lot", "expected_shelf", "observed_shelf", "description"];
+            const data = {};
+            fields.forEach(f => data[f] = document.getElementById(f).value);
+
+            const result = document.getElementById("result");
+
+            if (!data.item_id || !data.expected_lot || !data.observed_lot || !data.expected_shelf || !data.observed_shelf) {
+                result.className = "alert alert-warning mt-3";
+                result.textContent = "Please fill in all fields except the description.";
+                return;
+            }
+
+            fetch(API, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            })
+                .then(response => response.json())
+                .then(reply => {
+                    result.className = "alert alert-success mt-3";
+                    result.textContent = reply.message;
+                    fields.forEach(f => document.getElementById(f).value = "");
+                    loadCases();
+                })
+                .catch(() => {
+                    result.className = "alert alert-danger mt-3";
+                    result.textContent = "Could not reach the backend.";
+                });
+        }
+
+        loadCases();
+    </script>
+</body>
+</html>
