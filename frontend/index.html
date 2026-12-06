@@ -15,7 +15,8 @@
 
     <div class="container mt-4">
         <h1>Warehouse Discrepancy Dashboard</h1>
-                <div class="row g-3 mt-2">
+
+        <div class="row g-3 mt-2">
             <div class="col-md-3">
                 <div class="card text-bg-primary">
                     <div class="card-body">
@@ -101,7 +102,8 @@
     </div>
 
     <script>
-        const API = "http://127.0.0.1:5000/api/cases";
+        const BASE = "http://127.0.0.1:5000/api";
+        const API = BASE + "/cases";
 
         function escapeHtml(text) {
             const div = document.createElement("div");
@@ -109,8 +111,8 @@
             return div.innerHTML;
         }
 
-                function loadStats() {
-            fetch("http://127.0.0.1:5000/api/stats")
+        function loadStats() {
+            fetch(BASE + "/stats")
                 .then(response => response.json())
                 .then(s => {
                     document.getElementById("stat-total").textContent = s.total;
@@ -120,14 +122,22 @@
                 });
         }
 
+        function updateStatus(id, status) {
+            fetch(API + "/" + id + "/status", {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ status: status })
+            })
+                .then(response => response.json())
+                .then(() => loadCases());
+        }
+
         function loadCases() {
             fetch(API)
                 .then(response => response.json())
                 .then(cases => {
                     const body = document.getElementById("cases-body");
-
                     loadStats();
-
                     body.innerHTML = "";
                     cases.forEach(c => {
                         const badge = c.priority === "High" ? "danger" : "warning";
@@ -138,7 +148,13 @@
                                 <td>${escapeHtml(c.expected_lot)} / ${escapeHtml(c.observed_lot)}</td>
                                 <td>${escapeHtml(c.expected_shelf)} / ${escapeHtml(c.observed_shelf)}</td>
                                 <td><span class="badge text-bg-${badge}">${c.priority}</span></td>
-                                <td>${c.status}</td>
+                                <td>
+                                    <select class="form-select form-select-sm" onchange="updateStatus(${c.id}, this.value)">
+                                        <option ${c.status === "Open" ? "selected" : ""}>Open</option>
+                                        <option ${c.status === "In Progress" ? "selected" : ""}>In Progress</option>
+                                        <option ${c.status === "Resolved" ? "selected" : ""}>Resolved</option>
+                                    </select>
+                                </td>
                             </tr>`;
                     });
                 });

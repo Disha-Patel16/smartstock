@@ -17,7 +17,7 @@ with app.app_context():
 def allow_frontend(response):
     response.headers["Access-Control-Allow-Origin"] = "*"
     response.headers["Access-Control-Allow-Headers"] = "Content-Type"
-    response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, OPTIONS"
     return response
 
 
@@ -80,6 +80,24 @@ def create_case():
 
     return jsonify({"message": "Discrepancy case created.", "priority": priority}), 201
 
+@app.route("/api/cases/<int:case_id>/status", methods=["PUT", "OPTIONS"])
+def update_status(case_id):
+    if request.method == "OPTIONS":
+        return "", 204
+
+    data = request.get_json()
+    new_status = data.get("status")
+
+    if new_status not in ["Open", "In Progress", "Resolved"]:
+        return jsonify({"message": "Invalid status."}), 400
+
+    case = db.session.get(Case, case_id)
+    if case is None:
+        return jsonify({"message": "Case not found."}), 404
+
+    case.status = new_status
+    db.session.commit()
+    return jsonify({"message": "Status updated.", "status": new_status})
 
 if __name__ == "__main__":
     app.run(debug=True)
