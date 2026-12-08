@@ -91,16 +91,18 @@ def migrate_database():
             END
         """))
 
-        connection.execute(text("""
-            UPDATE cases
-            SET status = CASE
-                WHEN LOWER(status) = 'in progress'
-                    THEN 'in_progress'
-                WHEN LOWER(status) IN ('resolved', 'closed')
-                    THEN 'closed'
-                ELSE 'open'
-            END
-        """))
+       connection.execute(text("""
+    UPDATE cases
+    SET status = CASE
+        WHEN LOWER(status) IN ('open', 'in_progress', 'closed')
+            THEN LOWER(status)
+        WHEN LOWER(status) = 'in progress'
+            THEN 'in_progress'
+        WHEN LOWER(status) = 'resolved'
+            THEN 'closed'
+        ELSE 'open'
+    END
+"""))
 
 
 with app.app_context():
