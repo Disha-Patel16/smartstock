@@ -1,7 +1,7 @@
 
 import os
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from sqlalchemy import inspect, text, or_
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -206,12 +206,15 @@ def calculate_mismatch(
 # HOME AND HEALTH
 # ==================================================
 
+FRONTEND_DIR = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), "..", "frontend")
+)
+
+
 @app.route("/")
 def home():
 
-    return jsonify({
-        "message": "SmartStock backend is running."
-    })
+    return send_from_directory(FRONTEND_DIR, "index.html")
 
 
 @app.route("/health", methods=["GET"])
