@@ -91,7 +91,7 @@ def migrate_database():
             END
         """))
 
-       connection.execute(text("""
+        connection.execute(text("""
     UPDATE cases
     SET status = CASE
         WHEN LOWER(status) IN ('open', 'in_progress', 'closed')
