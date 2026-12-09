@@ -108,6 +108,7 @@ def migrate_database():
 with app.app_context():
     db.create_all()
     migrate_database()
+    db.engine.dispose()
 
 
 # ==================================================
